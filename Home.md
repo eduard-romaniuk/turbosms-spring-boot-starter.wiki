@@ -1,1 +1,1 @@
-Welcome to the turbosms-spring-boot-starter wiki!
+This starter provides infrastructure for using [TurboSMS](https://turbosms.ua/) sms/viber provider. For communication used [HTTP API](https://turbosms.ua/api.html).
