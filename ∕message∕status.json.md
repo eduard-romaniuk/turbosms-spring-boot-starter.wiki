@@ -36,37 +36,37 @@ boolean isViberMessageStatus(); // If true - all fields will be available
 ```java
 @Component
 public class TestComponent {
-  private final TsMessageService service;
+    private final TsMessageService service;
 
-  public TestComponent(TsMessageService service) {
-    this.service = service;
-  }
-
-  public void foo() {
-    TsMessageStatusRequest statusRequest;
-    statusRequest = new TsMessageStatusRequestImpl(Collections.emptyList());
-    statusRequest = TsMessageStatusRequestImpl.of("47ee4a86-604c-e07b-f75c-9acd9d583207");
-    statusRequest = new TsMessageStatusRequest() {
-      @Override
-      public List<String> getMessages() {
-        return Collections.emptyList();
-      }
-    };
-    Optional<TsResponseWrapper<List<TsMessageStatusResponse>>> statusOpt = service.status(statusRequest);
-    if (statusOpt.isPresent()) {
-      TsResponseWrapper<List<TsMessageStatusResponse>> messageStatuses = statusOpt.get();
-      for(TsMessageStatusResponse status : messageStatuses.getResponse_result()) {
-        if (status.isStatusEmpty()) {
-          System.out.println("Some problems with message. Response status: " + status.getResponse_status());
-        } else if (status.isSmsMessageStatus()) {
-          System.out.println("Here is sms message. Last updated at: " + status.getUpdated());
-        } else {
-          System.out.println("Here is viber message. Click time: " + status.getClick_time());
-        }
-      }
-    } else {
-      // TurboSMS HTTP API said 'brb' :(
+    public TestComponent(TsMessageService service) {
+        this.service = service;
     }
-  }
+
+    public void foo() {
+        TsMessageStatusRequest statusRequest;
+        statusRequest = new TsMessageStatusRequestImpl(Collections.emptyList());
+        statusRequest = TsMessageStatusRequestImpl.of("47ee4a86-604c-e07b-f75c-9acd9d583207");
+        statusRequest = new TsMessageStatusRequest() {
+            @Override
+            public List<String> getMessages() {
+                return Collections.emptyList();
+            }
+        };
+        Optional<TsResponseWrapper<List<TsMessageStatusResponse>>> statusOpt = service.status(statusRequest);
+        if (statusOpt.isPresent()) {
+            TsResponseWrapper<List<TsMessageStatusResponse>> messageStatuses = statusOpt.get();
+            for (TsMessageStatusResponse status : messageStatuses.getResponse_result()) {
+                if (status.isStatusEmpty()) {
+                    System.out.println("Some problems with message. Response status: " + status.getResponse_status());
+                } else if (status.isSmsMessageStatus()) {
+                    System.out.println("Here is sms message. Last updated at: " + status.getUpdated());
+                } else {
+                    System.out.println("Here is viber message. Click time: " + status.getClick_time());
+                }
+            }
+        } else {
+            // TurboSMS HTTP API said 'brb' :(
+        }
+    }
 }
 ```
