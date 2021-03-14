@@ -20,20 +20,20 @@ None
 ```java
 @Component
 public class TestComponent {
-	private final TsMessageService service;
+    private final TsMessageService service;
 
-	public TestComponent(TsMessageService service) {
-		this.service = service;
-	}
-	
-	public void foo() {
-		Optional<TsResponseWrapper<TsBalanceResponse>> balanceOpt = service.balance();
-		if (balanceOpt.isPresent()) {
-			TsResponseWrapper<TsBalanceResponse> balance = balanceOpt.get();
-			double amount = balance.getResponse_result().getBalance();
-		} else {
-			// TurboSMS HTTP API said 'brb' :(
-		}
-	}
+    public TestComponent(TsMessageService service) {
+        this.service = service;
+    }
+
+    public void foo() {
+        Optional<TsResponseWrapper<TsBalanceResponse>> balanceOpt = service.balance();
+        if (balanceOpt.isPresent()) {
+            TsResponseWrapper<TsBalanceResponse> balance = balanceOpt.get();
+            double amount = balance.getResponse_result().getBalance();
+        } else {
+            // TurboSMS HTTP API said 'brb' :(
+        }
+    }
 }
 ```
