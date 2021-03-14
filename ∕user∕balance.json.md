@@ -1,5 +1,5 @@
 ### Description
-Method returns account balance.
+Returns account balance
 
 ### Method name
 `TsMessageService#balance`
