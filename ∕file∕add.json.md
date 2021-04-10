@@ -35,7 +35,7 @@ public class TestComponent {
         Optional<TsResponseWrapper<TsFileResponse>> fileOpt;
         fileOpt = service.fileAdd(TsFileImpl.data("data:..."));
         fileOpt = service.fileAdd(TsFileImpl.url("http://..."));
-        if (statusOpt.isPresent()) {
+        if (fileOpt.isPresent()) {
             TsResponseWrapper<TsFileResponse> file = fileOpt.get();
             // ...
         } else {
